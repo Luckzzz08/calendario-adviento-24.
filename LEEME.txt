@@ -1,0 +1,35 @@
+CALENDARIO DE ADVIENTO - VERSION PARA GITHUB PAGES
+
+ARCHIVOS:
+- index.html: la página pública que verá tu novia.
+- days.json: aquí editas los 24 títulos, mensajes, fechas e imágenes.
+
+INSTALACIÓN:
+1. Descarga y descomprime este ZIP.
+2. Entra en tu repositorio: https://github.com/luckzz08/calendario-adviento-24
+3. Sube index.html y days.json a la carpeta principal (root), en la rama main.
+4. Si GitHub pregunta, confirma reemplazar index.html. Conserva una copia de los archivos anteriores por seguridad.
+5. Espera a que GitHub Pages termine de publicar.
+6. Abre: https://luckzz08.github.io/calendario-adviento-24/
+
+CÓMO EDITAR SOLO TÚ:
+1. Inicia sesión en TU cuenta de GitHub.
+2. Abre https://github.com/luckzz08/calendario-adviento-24/edit/main/days.json
+3. Cambia los textos dentro de days.json y pulsa Commit changes.
+4. Solo las personas con permiso de escritura en el repositorio pueden guardar cambios. Tu novia puede ver el calendario público, pero no editar el repositorio si no le das permisos.
+
+FOTOS:
+- Sube tus fotos al repositorio, por ejemplo dentro de una carpeta llamada images.
+- En el campo "image" del día correspondiente, escribe la ruta, por ejemplo: "images/foto1.jpg".
+- Las fotos que subas al repositorio serán públicas porque el calendario también es público. No subas imágenes privadas.
+
+FECHAS:
+- Cada unlockDate usa formato YYYY-MM-DDTHH:MM:SS.
+- Ejemplo: "2026-12-05T00:00:00".
+- La hora se interpreta según la hora local del dispositivo que abre la página.
+
+IMPORTANTE:
+- GitHub Pages en un repositorio público no ofrece un panel de edición privado con contraseña dentro de la propia página.
+- Esta versión separa la página pública del archivo editable. La seguridad de edición la proporciona el inicio de sesión y los permisos de GitHub.
+- No pongas contraseñas ni tokens de GitHub dentro de los archivos del sitio.
+- Los mensajes/fotos guardados en el antiguo navegador mediante localStorage no se copian automáticamente a esta nueva versión. Conserva los archivos y haz copia de seguridad antes de sustituir nada.

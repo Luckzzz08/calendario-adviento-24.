@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de Adviento ❤️</title>
+<style>
+:root{--bg:#fff6f7;--card:#fff;--ink:#442b35;--accent:#c84d70;--muted:#8d6876}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#fff3f5,#fbe4eb);color:var(--ink);min-height:100vh}
+header{text-align:center;padding:38px 16px 22px}h1{margin:0 0 8px;font-size:clamp(2rem,6vw,3.2rem)}header p{margin:0;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}
+.door{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:20px 12px;min-height:130px;box-shadow:0 5px 18px #8c42521a;cursor:pointer;transition:.15s}
+.door:hover{transform:translateY(-3px)}.num{display:block;font-size:2rem;font-weight:800;color:var(--accent)}.small{font-size:.9rem;color:var(--muted)}
+.door:disabled{cursor:not-allowed;opacity:.68}.door:disabled:hover{transform:none}
+dialog{border:0;border-radius:22px;width:min(92vw,560px);padding:0;box-shadow:0 18px 60px #38142155;color:var(--ink)}
+dialog::backdrop{background:#28151dcc}.inside{padding:26px}.inside h2{margin:0 0 12px;color:var(--accent)}.inside p{white-space:pre-wrap;line-height:1.6}.inside img{width:100%;max-height:320px;object-fit:contain;border-radius:14px;margin-top:12px}
+.close{border:0;border-radius:12px;padding:11px 18px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><h1>🎄 Nuestro calendario ❤️</h1><p>24 pequeñas sorpresas para alguien especial</p></header>
+<main><section class="grid" id="grid" aria-label="Días del calendario"></section></main>
+<footer>Hecho con cariño ❤️</footer>
+<dialog id="modal"><div class="inside"><h2 id="modalTitle"></h2><p id="modalMessage"></p><img id="modalImage" alt="" hidden><button class="close" id="close">Cerrar ❤️</button></div></dialog>
+<script>
+const grid=document.querySelector('#grid'), modal=document.querySelector('#modal');
+const now=new Date();
+fetch('./days.json').then(r=>{if(!r.ok)throw new Error('No se pudo cargar days.json');return r.json()})
+.then(days=>{
+  days.sort((a,b)=>a.day-b.day);
+  days.forEach(item=>{
+    const unlock=new Date(item.unlockDate);
+    const open=!Number.isNaN(unlock.getTime()) && now>=unlock;
+    const btn=document.createElement('button');btn.className='door';btn.disabled=!open;
+    btn.innerHTML=`<span class="num">${item.day}</span><span class="small">${open?'🎁 Abrir sorpresa':'🔒 Aún no disponible'}</span>`;
+    btn.addEventListener('click',()=>{
+      document.querySelector('#modalTitle').textContent=item.title||`Día ${item.day}`;
+      document.querySelector('#modalMessage').textContent=item.message||'';
+      const img=document.querySelector('#modalImage');
+      if(item.image){img.src=item.image;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}
+      modal.showModal();
+    });
+    grid.appendChild(btn);
+  });
+}).catch(err=>{grid.textContent='No se pudo cargar el calendario. Comprueba que days.json esté en el repositorio.';console.error(err)});
+document.querySelector('#close').addEventListener('click',()=>modal.close());
+</script>
+</body></html>
