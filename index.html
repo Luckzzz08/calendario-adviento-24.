@@ -6,7 +6,33 @@
 <title>Calendario de Adviento ❤️</title>
 <style>
 :root{--bg:#fff6f7;--card:#fff;--ink:#442b35;--accent:#c84d70;--muted:#8d6876}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#fff3f5,#fbe4eb);color:var(--ink);min-height:100vh}
+*{box-sizing:border-box}
+  body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background-color: #f9c9dc;
+  background-image:
+    radial-gradient(circle at 10% 15%, #fff5f8 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 25%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 70%, #ffeaf2 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 85%, #fff 0 2px, transparent 3px),
+    radial-gradient(ellipse at center, #fbd9e6 0%, #f5b9d0 100%);
+  background-size: 90px 100px, 130px 140px, 160px 180px, 110px 120px, 100% 100%;
+  background-attachment: fixed;
+}
+
+header h1 {
+  color: #b83262;
+  text-shadow: 0 3px 12px #ffffff;
+}
+
+.door {
+  background: rgba(255,255,255,.90);
+  border: 1px solid #fff;
+  box-shadow: 0 6px 20px #b94c7520;
+}
 header{text-align:center;padding:38px 16px 22px}h1{margin:0 0 8px;font-size:clamp(2rem,6vw,3.2rem)}header p{margin:0;color:var(--muted)}
 main{max-width:1000px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}
 .door{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:20px 12px;min-height:130px;box-shadow:0 5px 18px #8c42521a;cursor:pointer;transition:.15s}
@@ -54,7 +80,65 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.9rem}
     opacity: 0;
   }
 }
-</style>
+</style>/* Luces navideñas */
+.luces-navidad {
+  display: flex;
+  justify-content: space-around;
+  position: relative;
+  height: 35px;
+  margin-bottom: 12px;
+}
+
+.luces-navidad span {
+  width: 13px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffb6cc;
+  box-shadow: 0 0 15px #ff8fb5;
+  animation: brillar 1s infinite alternate;
+}
+
+.luces-navidad span:nth-child(even) {
+  background: #ffe49a;
+  box-shadow: 0 0 15px #ffe49a;
+  animation-delay: .5s;
+}
+
+@keyframes brillar {
+  to { opacity: .45; }
+}
+
+/* Nieve */
+.nieve {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.nieve span {
+  position: absolute;
+  top: -30px;
+  color: white;
+  font-size: 18px;
+  text-shadow: 0 0 8px white;
+  animation: nevar linear infinite;
+}
+
+@keyframes nevar {
+  to {
+    transform: translateY(110vh) translateX(30px) rotate(180deg);
+  }
+}
+
+.nieve span:nth-child(1) { left: 5%; animation-duration: 9s; }
+.nieve span:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 2s; }
+.nieve span:nth-child(3) { left: 30%; animation-duration: 10s; animation-delay: 1s; }
+.nieve span:nth-child(4) { left: 45%; animation-duration: 14s; animation-delay: 3s; }
+.nieve span:nth-child(5) { left: 60%; animation-duration: 11s; }
+.nieve span:nth-child(6) { left: 75%; animation-duration: 13s; animation-delay: 2s; }
+.nieve span:nth-child(7) { left: 90%; animation-duration: 10s; animation-delay: 4s; }
 </head>
 <body>
   <div class="decoraciones" aria-hidden="true">
