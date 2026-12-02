@@ -47,5 +47,10 @@ fetch('./days.json').then(r=>{if(!r.ok)throw new Error('No se pudo cargar days.j
   grid.textContent='Error al cargar: '+err.message;
   console.error(err);
 });
+
+document.querySelector('#close').addEventListener('click', () => {
+  modal.close();
+});
+
 </script>
 </body></html>
