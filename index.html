@@ -16,9 +16,57 @@ dialog{border:0;border-radius:22px;width:min(92vw,560px);padding:0;box-shadow:0 
 dialog::backdrop{background:#28151dcc}.inside{padding:26px}.inside h2{margin:0 0 12px;color:var(--accent)}.inside p{white-space:pre-wrap;line-height:1.6}.inside img{width:100%;max-height:320px;object-fit:contain;border-radius:14px;margin-top:12px}
 .close{border:0;border-radius:12px;padding:11px 18px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
 footer{text-align:center;padding:28px;color:var(--muted);font-size:.9rem}
+  /* Decoraciones románticas */
+.decoraciones {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.decoraciones span {
+  position: absolute;
+  bottom: -45px;
+  font-size: 22px;
+  opacity: 0;
+  animation: flotar 14s linear infinite;
+}
+
+.decoraciones span:nth-child(1) { left: 8%; animation-delay: 0s; }
+.decoraciones span:nth-child(2) { left: 22%; animation-delay: 3s; }
+.decoraciones span:nth-child(3) { left: 38%; animation-delay: 1s; }
+.decoraciones span:nth-child(4) { left: 55%; animation-delay: 5s; }
+.decoraciones span:nth-child(5) { left: 70%; animation-delay: 2s; }
+.decoraciones span:nth-child(6) { left: 85%; animation-delay: 6s; }
+.decoraciones span:nth-child(7) { left: 45%; animation-delay: 8s; }
+.decoraciones span:nth-child(8) { left: 95%; animation-delay: 4s; }
+
+@keyframes flotar {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  85% { opacity: .8; }
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
 </style>
 </head>
 <body>
+  <div class="decoraciones" aria-hidden="true">
+  <span>❤️</span>
+  <span>🌷</span>
+  <span>✨</span>
+  <span>💕</span>
+  <span>🌷</span>
+  <span>💗</span>
+  <span>🦋</span>
+  <span>✨</span>
+</div>
 <header><h1>🎄 Nuestro calendario ❤️</h1><p>24 pequeñas sorpresas para alguien especial</p></header>
 <main><section class="grid" id="grid" aria-label="Días del calendario"></section></main>
 <footer>Hecho con cariño ❤️</footer>
