@@ -43,7 +43,9 @@ fetch('./days.json').then(r=>{if(!r.ok)throw new Error('No se pudo cargar days.j
     });
     grid.appendChild(btn);
   });
-}).catch(err=>{grid.textContent='No se pudo cargar el calendario. Comprueba que days.json esté en el repositorio.';console.error(err)});
-document.querySelector('#close').addEventListener('click',()=>modal.close());
+}).catch(err=>{
+  grid.textContent='Error al cargar: '+err.message;
+  console.error(err);
+});
 </script>
 </body></html>
